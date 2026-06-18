@@ -1,0 +1,122 @@
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+/* ── Base Reset & Typography ── */
+body {
+  font-family: 'Barlow Condensed', sans-serif;
+  background: #edf3f7;
+  color: #0d1a2a;
+  min-height: 100vh;
+}
+
+/* ── Background Grid ── */
+.bg-grid {
+  background-image:
+    linear-gradient(rgba(0, 200, 210, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 200, 210, 0.055) 1px, transparent 1px);
+  background-size: 80px 80px;
+}
+
+/* ── Center Glow Radial ── */
+.center-glow {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 212, 216, 0.2) 0%,
+    rgba(0, 212, 216, 0.06) 45%,
+    transparent 70%
+  );
+}
+
+/* ── Glowing X text-shadow animation ── */
+.animate-x-pulse {
+  animation: xPulse 2.4s ease-in-out infinite;
+  will-change: text-shadow;
+}
+
+/* ── Custom Keyframes ── */
+@keyframes xPulse {
+  0% {
+    text-shadow: 0 0 4px rgba(0, 212, 216, 0.2),
+      0 0 10px rgba(0, 212, 216, 0.1);
+  }
+  50% {
+    text-shadow: 0 0 22px #00d4d8, 0 0 50px rgba(0, 212, 216, 0.8),
+      0 0 90px rgba(0, 212, 216, 0.45);
+  }
+  100% {
+    text-shadow: 0 0 4px rgba(0, 212, 216, 0.2),
+      0 0 10px rgba(0, 212, 216, 0.1);
+  }
+}
+
+@keyframes pulseDot {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* ── Scroll-triggered Reveal ── */
+.reveal-item {
+  opacity: 0;
+  transform: translateY(32px) translateZ(0);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
+}
+
+.reveal-item.revealed {
+  opacity: 1;
+  transform: translateY(0) translateZ(0);
+}
+
+/* ── Modal Animations ── */
+@keyframes modalOverlayIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes modalFlipIn {
+  0% {
+    opacity: 0;
+    transform: perspective(1200px) rotateY(180deg) scale(0.3);
+  }
+  60% {
+    opacity: 1;
+    transform: perspective(1200px) rotateY(-5deg) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1200px) rotateY(0deg) scale(1);
+  }
+}
+
+@keyframes modalContentFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) translateZ(0);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) translateZ(0);
+  }
+}
+
+.modal-overlay-enter {
+  animation: modalOverlayIn 0.35s ease-out forwards;
+}
+
+.modal-card-enter {
+  animation: modalFlipIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.modal-content-enter {
+  opacity: 0;
+  animation: modalContentFadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.5s forwards;
+  will-change: transform, opacity;
+}
